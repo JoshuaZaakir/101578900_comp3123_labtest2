@@ -1,0 +1,84 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #142747;
+  background: #edf5fc;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #1e5485; }
+
+main {
+  width: min(680px, calc(100% - 32px));
+  margin: clamp(24px, 7vw, 70px) auto;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.35rem);
+  letter-spacing: -0.045em;
+  margin: 0 0 24px;
+}
+
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+.search { display: flex; gap: 8px; }
+
+input, button {
+  min-height: 46px;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #8296aa;
+  color: inherit;
+}
+
+button {
+  background: #164b7d;
+  border: 1px solid #164b7d;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover { background: #133c63; }
+
+.weather, .message {
+  margin: 20px 0 0;
+  border-radius: 16px;
+  background: white;
+  overflow: hidden;
+}
+
+.message { padding: 18px; }
+.error { color: #95292a; }
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 5vw, 32px);
+  background: linear-gradient(135deg, #102746, #1b5682);
+  color: #fff;
+}
+
+.summary h2 { margin: 0; font-size: clamp(1.5rem, 5vw, 2.25rem); }
+.summary p { margin: 4px 0; }
+.temperature { font-size: clamp(2.5rem, 10vw, 4.25rem); font-weight: 650; }
+.temperature span { font-size: 0.5em; vertical-align: top; }
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 20px clamp(18px, 5vw, 32px) 0;
+}
+
+dt, .updated, footer { color: #485e76; font-size: 0.9rem; }
+dd { margin: 4px 0 0; font-weight: 650; }
+.updated { padding: 0 clamp(18px, 5vw, 32px); margin: 18px 0; }
+footer { margin-top: 16px; }
