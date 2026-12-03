@@ -3,28 +3,30 @@ import { defer } from 'rxjs'
 import WeatherCard from './WeatherCard.jsx'
 import { getWeather } from './weather.js'
 
+const defaultCity = 'Toronto'
+
 export default function App() {
-  const [input, setInput] = useState('Toronto')
-  const [search, setSearch] = useState({ city: 'Toronto' })
+  const [search, setSearch] = useState({ city: defaultCity })
   const [weather, setWeather] = useState(null)
   const [error, setError] = useState('')
 
   useEffect(() => {
     const controller = new AbortController()
-    const request = defer(() => getWeather(search.city, controller.signal)).subscribe({
+    const weather$ = defer(() => getWeather(search.city, controller.signal))
+    const subscription = weather$.subscribe({
       next: setWeather,
       error: (err) => setError(err.message),
     })
 
     return () => {
-      request.unsubscribe()
+      subscription.unsubscribe()
       controller.abort()
     }
   }, [search])
 
   function searchCity(event) {
     event.preventDefault()
-    const city = input.trim()
+    const city = new FormData(event.currentTarget).get('city').trim()
     if (!city) return
 
     setWeather(null)
@@ -38,9 +40,9 @@ export default function App() {
       <form onSubmit={searchCity}>
         <label htmlFor="city">City</label>
         <div className="search">
-          <input id="city" value={input} onChange={(event) => setInput(event.target.value)}
-            placeholder="Enter a city" pattern={'.*\\S.*'} required />
-          <button>Search</button>
+          <input id="city" name="city" defaultValue={defaultCity}
+            placeholder="Enter a city" pattern=".*\S.*" required />
+          <button type="submit">Search</button>
         </div>
       </form>
 

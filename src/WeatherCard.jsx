@@ -12,7 +12,7 @@ const conditions = [
 
 export default function WeatherCard({ place, forecast }) {
   const { current, current_units: units } = forecast
-  const condition = conditions.find(({ codes }) => codes.includes(current.weather_code))
+  const condition = conditions.find((item) => item.codes.includes(current.weather_code))
   const region = [place.admin1, place.country].filter(Boolean).join(', ')
   const icon = condition && `${condition.icon}${current.is_day ? 'd' : 'n'}`
 

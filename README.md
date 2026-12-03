@@ -1,6 +1,6 @@
 # COMP 3123 Lab Test 2 Weather App
 
-Joshua Zaakir (101578900)
+**Author** Joshua Zaakir (101578900)
 
 Search for a city to see its current temperature, conditions, feels-like temperature, humidity, and wind speed. The app loads Toronto first.
 
